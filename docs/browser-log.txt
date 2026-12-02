@@ -1,0 +1,31 @@
+Order desk console, exported from the packing-room laptop at Fern & Thistle (it drives the slip printer)
+Laptop: Lenovo IdeaPad, Windows 11, Chrome 119, printing straight to the slip printer. Scanner: USB, types the number and presses Enter.
+Times are the laptop's clock. Names, phone numbers, addresses and note text are removed from this excerpt.
+Version deployed Wednesday 11 November 2026 (build 15: order panel).
+
+2026-11-12 13:02:10 scan: "2265" + Enter
+2026-11-12 13:02:10 open panel ord_2265
+2026-11-12 13:02:11 GET /orders/ord_2265 -> 200 (3 lines, total £160.90)
+2026-11-12 13:02:11 render: panel total £241.35
+2026-11-12 13:02:14 key: Enter -> window.print() x1
+2026-11-12 13:02:40 note typed on ord_2265 (38 characters), saved
+2026-11-12 13:05:52 scan: "2270" + Enter
+2026-11-12 13:05:52 open panel ord_2270
+2026-11-12 13:05:52 key: Enter -> window.print() x1
+2026-11-12 13:05:53 GET /orders/ord_2270 -> 200 (4 lines, total £185.90)
+2026-11-12 13:05:53 render: panel total £309.84
+2026-11-12 13:05:58 key: Enter -> window.print() x2
+2026-11-12 13:09:30 scan: "2273" + Enter
+2026-11-12 13:09:30 open panel ord_2273
+2026-11-12 13:09:30 key: Enter -> window.print() x2
+2026-11-12 13:09:31 GET /orders/ord_2273 -> 200 (3 lines, total £88.00)
+2026-11-12 13:09:31 render: panel total £132.00
+2026-11-12 13:09:36 key: Enter -> window.print() x3
+2026-11-12 13:14:02 scan: "2274" + Enter
+2026-11-12 13:14:02 open panel ord_2274
+2026-11-12 13:14:02 key: Enter -> window.print() x3
+2026-11-12 13:14:03 GET /orders/ord_2274 -> 200 (4 lines, total £149.50)
+2026-11-12 13:14:03 render: panel total £249.16
+2026-11-12 13:14:09 key: Enter -> window.print() x4
+2026-11-12 13:15:30 key: Escape -> panel closed x4
+2026-11-12 13:20:11 (on a packer's phone) open panel ord_2265: note box empty
