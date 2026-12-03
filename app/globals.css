@@ -1,0 +1,630 @@
+/* Kerbwise order desk. Dark by default (the packing room is dim).
+   Sizes are in rem so the phone's large-text setting scales everything.
+   Status never relies on colour alone: every badge has a symbol and words. */
+
+:root {
+  color-scheme: dark;
+
+  --bg: #14161a;
+  --surface: #1d2026;
+  --surface-2: #262a32;
+  --border: #3a3f4a;
+  --text: #f1f2f4;
+  --text-muted: #b4b9c3;
+  --accent: #7cb4ff;
+  --accent-text: #0b1526;
+  --focus: #ffd166;
+
+  /* Status colours chosen to differ in brightness as well as hue (safe for red-green colour blindness). */
+  --st-new-bg: #3b2f0b;
+  --st-new-fg: #ffd98a;
+  --st-paid-bg: #0d2a4d;
+  --st-paid-fg: #a9cfff;
+  --st-fulfilled-bg: #2a2d33;
+  --st-fulfilled-fg: #d6d9de;
+  --st-cancelled-bg: #36203a;
+  --st-cancelled-fg: #e6b8ef;
+
+  --ok-bg: #12301f;
+  --ok-fg: #b6f0cc;
+  --warn-bg: #3b2f0b;
+  --warn-fg: #ffe2a8;
+  --err-bg: #3d1517;
+  --err-fg: #ffc4c4;
+
+  --radius: 0.5rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --tap: 2.75rem; /* 44px minimum touch target */
+  --max: 72rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+@media (min-width: 40rem) and (min-height: 30rem) {
+  /* Keeps the focused element clear of the sticky header (WCAG 2.4.11). */
+  html {
+    scroll-padding-top: 9rem;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+a {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-2);
+  top: -10rem;
+  z-index: 100;
+  background: var(--focus);
+  color: #000;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius);
+}
+.skip-link:focus {
+  top: var(--space-2);
+}
+
+.muted {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Layout ---------- */
+
+.app-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+/* Sticky only where there is room. On small phones with large text a sticky header would cover
+   a third of the screen; the scanner guard focuses the scan box wherever you have scrolled to. */
+@media (min-width: 40rem) and (min-height: 30rem) {
+  .app-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+}
+
+.app-header__inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3) var(--space-6);
+}
+
+.brand {
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 1.125rem;
+  min-height: var(--tap);
+  display: inline-flex;
+  align-items: center;
+}
+.brand__sub {
+  color: var(--text-muted);
+  font-weight: 400;
+  margin-left: var(--space-1);
+}
+
+.main {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: var(--space-4);
+}
+.main:focus {
+  outline: none;
+}
+
+/* ---------- Controls ---------- */
+
+.btn {
+  min-height: var(--tap);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--surface-2);
+  color: var(--text);
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+.btn--ghost {
+  background: transparent;
+}
+.btn--large {
+  width: 100%;
+  min-height: 3.5rem;
+  font-size: 1.125rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.field label,
+.scan__label {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+select,
+input[type='search'] {
+  min-height: var(--tap);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  max-width: 100%;
+}
+
+/* ---------- Scan bar ---------- */
+
+.scan {
+  flex: 1 1 22rem;
+  min-width: 0;
+}
+.scan__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.scan__row {
+  display: flex;
+  gap: var(--space-2);
+}
+.scan__input {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.125rem;
+}
+
+/* ---------- Notices and states ---------- */
+
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  margin: var(--space-3) 0;
+  border-radius: var(--radius);
+  border-left: 0.3rem solid currentColor;
+}
+.notice--ok {
+  background: var(--ok-bg);
+  color: var(--ok-fg);
+}
+.notice--warn {
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+}
+.notice--error {
+  background: var(--err-bg);
+  color: var(--err-fg);
+}
+
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: center;
+  padding: var(--space-6) var(--space-4);
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  margin-top: var(--space-4);
+}
+.state__title {
+  font-weight: 600;
+  font-size: 1.125rem;
+}
+.state--error {
+  border-style: solid;
+  border-color: var(--err-fg);
+}
+
+.spinner {
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 3s;
+  }
+}
+
+/* ---------- Status badge ---------- */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.15em 0.6em;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid currentColor;
+}
+.badge__symbol {
+  font-weight: 800;
+}
+.badge--new {
+  background: var(--st-new-bg);
+  color: var(--st-new-fg);
+  border-style: dashed;
+}
+.badge--paid {
+  background: var(--st-paid-bg);
+  color: var(--st-paid-fg);
+}
+.badge--fulfilled {
+  background: var(--st-fulfilled-bg);
+  color: var(--st-fulfilled-fg);
+}
+.badge--cancelled {
+  background: var(--st-cancelled-bg);
+  color: var(--st-cancelled-fg);
+  text-decoration: line-through;
+}
+
+/* ---------- Orders list ---------- */
+
+.desk__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+.desk__refresh {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: var(--space-3);
+  max-width: 32rem;
+}
+
+.result-count {
+  margin: var(--space-3) 0 var(--space-2);
+  color: var(--text-muted);
+  min-height: 1.5em;
+}
+
+.is-stale {
+  opacity: 0.6;
+  transition: opacity 0.15s;
+}
+
+.orders {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.orders th,
+.orders td {
+  padding: var(--space-3);
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.orders th.num,
+.orders td.num {
+  text-align: right;
+}
+.orders thead th {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  background: var(--surface-2);
+}
+.orders__row {
+  position: relative; /* lets the order link cover the whole row */
+}
+.orders__row:hover {
+  background: var(--surface-2);
+}
+.orders__row--fulfilled,
+.orders__row--cancelled {
+  color: var(--text-muted);
+}
+.orders__number {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.row-link {
+  color: var(--accent);
+  text-decoration: none;
+}
+.row-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.row-link:focus-visible {
+  outline: none;
+}
+.orders__row:has(.row-link:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+
+.sort-btn {
+  all: unset;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 1.5rem;
+  font-weight: 600;
+}
+.sort-btn:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.sort-btn__icon {
+  font-size: 0.75em;
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+.pagination__info {
+  color: var(--text-muted);
+  text-align: center;
+  flex: 1 1 10rem;
+}
+
+/* Phones: the same table becomes a stack of cards. */
+@media (max-width: 40rem) {
+  .orders,
+  .orders tbody,
+  .orders tr,
+  .orders td {
+    display: block;
+  }
+  .orders {
+    background: none;
+  }
+  .orders thead {
+    /* Sorting stays available through the "Sort by" menu. */
+    display: none;
+  }
+  .orders__row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-1) var(--space-3);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--space-3);
+    margin-bottom: var(--space-2);
+  }
+  .orders td {
+    padding: 0;
+    border: 0;
+  }
+  .orders__number {
+    font-size: 1.125rem;
+  }
+  .orders td.num {
+    font-weight: 700;
+    font-size: 1.125rem;
+  }
+  .orders__customer {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+  .orders__date {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    text-align: right;
+  }
+}
+
+/* ---------- Order detail ---------- */
+
+.detail {
+  max-width: 40rem;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  margin-bottom: var(--space-2);
+}
+.detail__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.detail__head h1 {
+  font-size: 1.875rem;
+}
+.detail__head h1:focus {
+  outline: none;
+}
+.detail__sub {
+  font-size: 1.125rem;
+  margin: var(--space-6) 0 var(--space-2);
+}
+.detail__updated {
+  margin-top: var(--space-4);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-3) var(--space-6);
+  margin: 0;
+  padding: var(--space-4);
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+.facts dt {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+.facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+.facts__notes {
+  grid-column: 1 / -1;
+}
+
+.lines {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.lines th,
+.lines td {
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.lines thead th {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  background: var(--surface-2);
+}
+.lines .num {
+  text-align: right;
+}
+.lines__qty {
+  width: 4rem;
+  font-weight: 700;
+}
+.lines tfoot th,
+.lines__total {
+  font-weight: 800;
+  font-size: 1.25rem;
+  border-bottom: 0;
+}
+
+.fulfil {
+  margin-top: var(--space-6);
+}
+.fulfil:focus {
+  outline: none;
+}
+.fulfil__blocked {
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  border-left: 0.3rem solid var(--border);
+  font-size: 1.0625rem;
+}
+.fulfil__blocked--new {
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+  border-left-color: currentColor;
+}
+.fulfil__blocked--cancelled {
+  background: var(--st-cancelled-bg);
+  color: var(--st-cancelled-fg);
+  border-left-color: currentColor;
+}
