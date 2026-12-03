@@ -40,12 +40,12 @@ A scan is instant from the shared copy. If the number isn't there (it may have a
 
 **5. Fulfil is decided by the server's answer, never by the screen.**
 - There is only a button for `paid`. Our route refuses a fulfil without a version, closing the API's loophole.
-- **If a fulfil times out, our server re-reads the order and reports what's true.** If it's now fulfilled, the packer sees "done". If it's unchanged, they see "not saved, try again". If it can't be checked, they see "we can't tell, don't pack it twice". The timeout never happened on the mock (fulfils took about 0.9s), so this is covered by a unit test.
+- **If a fulfil times out, our server re-reads the order and reports what's true.** If it's now fulfilled, the packer sees "done". If it's unchanged, they see "not saved, try again". If it can't be checked, they see "we can't tell, don't pack it twice". Fulfils on the mock took about 0.9s, so I tested this live with `scripts/slow-proxy.mjs`, a small proxy between the desk and the real API. In "late" mode the fulfil is saved but the reply is held for 10s: the packer saw "✓ marked fulfilled", and the API agreed. In "lost" mode the fulfil never arrives: the packer saw "Not saved… still paid. Try again", and the API agreed (still paid, version 1). Screenshots are in `docs/step2/`, and a unit test covers it too.
 - **Conflict messages are neutral:** "already marked fulfilled (maybe an earlier tap went through, or another packer did it)". With a slow API, the "someone else" is often the packer's own first tap.
 - **Two packers pressing fulfil together:** one succeeds, and the other is told not to pack it twice. This was tested with two browsers.
 
-**6. Status tabs with counts, and a cross-check warning.**
-The status filter is now a row of tabs: All · To pack · Not paid · On hold · Part refunded · Fulfilled · Cancelled, plus "Check status" when one appears. Packers can see at a glance how many orders are waiting. On-hold and part-refunded orders stay visible but clearly marked: hiding them leads to "where's my order?". Opening one shows a warning telling the packer to cross-check with the shop owner, and there is no fulfil button. The tabs wrap rather than scroll, so none disappears off a small screen with large text.
+**6. A status filter with counts, and a cross-check warning.**
+The "Show" filter is a dropdown with a count on every option: All orders (148) · To pack (66) · Not paid · On hold · Part refunded · Fulfilled · Cancelled, plus "Check status" when one appears. Packers see at a glance how many orders are waiting. I first built it as a row of tabs, then switched to a dropdown: with seven options and large text, the tabs took half a phone screen before the first order, and a native select is easy to use with the keyboard and screen readers on every phone. On-hold and part-refunded orders stay visible but clearly marked: hiding them leads to "where's my order?". Opening one shows a warning telling the packer to cross-check with the shop owner, and there is no fulfil button.
 
 ### Trade-offs I accepted
 

@@ -10,7 +10,6 @@ import { Pagination } from '@/components/ui/Pagination'
 import { EmptyState, ErrorState, LoadingState, Spinner } from '@/components/ui/States'
 import { OrdersTable } from './OrdersTable'
 import { OrdersToolbar } from './OrdersToolbar'
-import { StatusTabs } from './StatusTabs'
 
 export function OrdersDesk() {
   const { params, setParams } = useListParams()
@@ -52,8 +51,7 @@ export function OrdersDesk() {
         </div>
       </div>
 
-      <StatusTabs value={params.status} counts={data?.counts} onChange={(status) => setParams({ status })} />
-      <OrdersToolbar params={params} onChange={(patch) => setParams(patch)} />
+      <OrdersToolbar params={params} counts={data?.counts} onChange={(patch) => setParams(patch)} />
 
       <p className="result-count" aria-live="polite">
         {data && !isPlaceholderData && `${data.total} ${data.total === 1 ? 'order' : 'orders'}${filtered ? ' found' : ''}`}

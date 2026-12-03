@@ -362,47 +362,6 @@ input[type='search'] {
   border-width: 2px;
 }
 
-/* ---------- Status tabs ---------- */
-
-.tabs {
-  display: flex;
-  flex-wrap: wrap; /* wraps rather than scrolls, so no tab hides off-screen with large text */
-  gap: var(--space-2);
-  margin-bottom: var(--space-3);
-}
-.tab {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: var(--tap);
-  padding: var(--space-1) var(--space-3);
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-.tab[aria-pressed='true'] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-text);
-}
-.tab__count {
-  font-variant-numeric: tabular-nums;
-  font-size: 0.875rem;
-  padding: 0 0.45em;
-  border-radius: 999px;
-  background: rgb(0 0 0 / 0.25);
-}
-.tab--on_hold:not([aria-pressed='true']),
-.tab--part_refunded:not([aria-pressed='true']),
-.tab--unknown:not([aria-pressed='true']) {
-  border-color: var(--warn-fg);
-  border-style: dashed;
-}
-
 /* ---------- Data we could not read ---------- */
 
 .muted-text {
