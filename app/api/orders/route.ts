@@ -1,32 +1,27 @@
-// GET /api/orders: the desk's list endpoint. Whitelists the query, always asks for pages of 50,
-// adds the key on the server and removes phone numbers before anything reaches the browser.
+// GET /api/orders: the desk's list. Searches, filters, sorts and pages (50 at a time) the shared,
+// cleaned snapshot of all orders. No phone numbers ever leave the server.
 import { NextResponse, type NextRequest } from 'next/server'
 import { parseListParams, PAGE_SIZE } from '@/lib/listParams'
-import { failure, sanitiseErrorBody, serverNow, toPublicOrder, upstream } from '@/lib/server/ordersApi'
-import type { OrdersPage, UpstreamOrder } from '@/lib/types'
+import { queryOrders } from '@/lib/orderQuery'
+import { failure, sanitiseErrorBody, UpstreamError } from '@/lib/server/ordersApi'
+import { getSnapshot } from '@/lib/server/orderStore'
+import type { OrdersPage } from '@/lib/types'
 
 export const dynamic = 'force-dynamic'
 
 export async function GET(req: NextRequest) {
-  const p = parseListParams(req.nextUrl.searchParams)
-  const qs = new URLSearchParams({ sort: p.sort, dir: p.dir, page: String(p.page), pageSize: String(PAGE_SIZE) })
-  if (p.q) qs.set('q', p.q)
-  if (p.status) qs.set('status', p.status)
-
+  const params = parseListParams(req.nextUrl.searchParams)
   try {
-    const { status, body } = await upstream(`/orders?${qs}`)
-    if (status !== 200) return NextResponse.json(sanitiseErrorBody(body), { status })
-
-    const data = body as { orders: UpstreamOrder[]; page: number; pageSize: number; total: number }
+    const { snap, stale } = await getSnapshot()
     const result: OrdersPage = {
-      orders: data.orders.map((o) => toPublicOrder(o)),
-      page: data.page,
-      pageSize: data.pageSize,
-      total: data.total,
-      fetchedAt: serverNow(),
+      ...queryOrders(snap.orders, params, PAGE_SIZE),
+      pageSize: PAGE_SIZE,
+      fetchedAt: snap.fetchedAt,
+      stale,
     }
     return NextResponse.json(result)
   } catch (err) {
+    if (err instanceof UpstreamError) return NextResponse.json(sanitiseErrorBody(err.body), { status: err.status })
     return failure(err)
   }
 }

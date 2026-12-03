@@ -10,6 +10,7 @@ import { Pagination } from '@/components/ui/Pagination'
 import { EmptyState, ErrorState, LoadingState, Spinner } from '@/components/ui/States'
 import { OrdersTable } from './OrdersTable'
 import { OrdersToolbar } from './OrdersToolbar'
+import { StatusTabs } from './StatusTabs'
 
 export function OrdersDesk() {
   const { params, setParams } = useListParams()
@@ -51,6 +52,7 @@ export function OrdersDesk() {
         </div>
       </div>
 
+      <StatusTabs value={params.status} counts={data?.counts} onChange={(status) => setParams({ status })} />
       <OrdersToolbar params={params} onChange={(patch) => setParams(patch)} />
 
       <p className="result-count" aria-live="polite">
@@ -61,11 +63,11 @@ export function OrdersDesk() {
 
       {error && !data && <ErrorState message={describeError(error)} onRetry={() => refetch()} />}
 
-      {/* A failed background refresh must not look like fresh data. */}
-      {error && data && (
+      {/* A failed refresh must not look like fresh data, whether it failed here or on our server. */}
+      {((error && data) || data?.stale) && (
         <div className="notice notice--error" role="alert">
           <p>
-            Could not refresh. These orders are from {formatTime(data.fetchedAt)} and may be out of date.
+            Could not refresh. These orders are from {formatTime(data!.fetchedAt)} and may be out of date.
           </p>
           <Button variant="ghost" onClick={() => refetch()}>
             Try again

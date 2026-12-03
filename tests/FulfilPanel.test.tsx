@@ -28,7 +28,7 @@ describe('FulfilPanel', () => {
     renderPanel(detailOf(firstWithStatus('new')))
 
     expect(screen.queryByRole('button', { name: /fulfilled/i })).not.toBeInTheDocument()
-    expect(screen.getByText(/not paid yet/i)).toBeInTheDocument()
+    expect(screen.getByText(/until it shows as paid/i)).toBeInTheDocument()
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
@@ -70,6 +70,7 @@ describe('FulfilPanel', () => {
 
     await user.click(screen.getByRole('button', { name: /fulfilled/i }))
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(/already marked this order fulfilled/i)
+    // Neutral wording: it may have been this packer's own earlier tap.
+    expect(await screen.findByRole('alert')).toHaveTextContent(/already marked fulfilled.*do not pack it twice/i)
   })
 })

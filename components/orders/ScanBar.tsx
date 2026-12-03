@@ -3,10 +3,9 @@
 // Enter opens the order with exactly that number. Typing on the list page also filters as you go.
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { ApiError, describeError, fetchOrders } from '@/lib/client/api'
+import { ApiError, describeError, lookupOrder } from '@/lib/client/api'
 import { useListParams } from '@/lib/client/hooks'
-import { DEFAULT_PARAMS } from '@/lib/listParams'
-import { findExactNumber, parseOrderNumber } from '@/lib/orders'
+import { parseOrderNumber } from '@/lib/orders'
 import { Button } from '@/components/ui/Button'
 
 export const SCAN_INPUT_ID = 'scan-input'
@@ -80,16 +79,12 @@ export function ScanBar() {
     setBusy(true)
     setFeedback(null)
     try {
-      const page = await fetchOrders({ ...DEFAULT_PARAMS, q: String(number) })
-      const match = findExactNumber(page.orders, number)
-      if (match) {
-        setValue('') // ready for the next scan
-        router.push(`/orders/${match.id}`)
-      } else {
-        setFeedback({ kind: 'missing', number })
-      }
+      const { order } = await lookupOrder(number)
+      setValue('') // ready for the next scan
+      router.push(`/orders/${order.id}`)
     } catch (err) {
-      setFeedback({ kind: 'error', message: err instanceof ApiError ? describeError(err) : 'Could not look that up.' })
+      if (err instanceof ApiError && err.status === 404) setFeedback({ kind: 'missing', number })
+      else setFeedback({ kind: 'error', message: err instanceof ApiError ? describeError(err) : 'Could not look that up.' })
     } finally {
       setBusy(false)
       inputRef.current?.focus()

@@ -4,7 +4,8 @@ import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { describeError } from '@/lib/client/api'
 import { LAST_LIST_KEY, useOrder } from '@/lib/client/hooks'
-import { CHANNEL_LABELS, formatDateTime, formatTime } from '@/lib/format'
+import { CHANNEL_LABELS, formatDateTime, formatTime, NO_NAME } from '@/lib/format'
+import { crossCheckWarning } from '@/lib/orders'
 import { StatusBadge } from '@/components/ui/StatusBadge'
 import { ErrorState, LoadingState } from '@/components/ui/States'
 import { Button } from '@/components/ui/Button'
@@ -39,6 +40,7 @@ export function OrderDetail({ id }: { id: string }) {
   }, [router, backHref])
 
   const order = data?.order
+  const warning = order ? crossCheckWarning(order) : null
 
   return (
     <article className="detail" aria-labelledby="order-heading">
@@ -67,15 +69,29 @@ export function OrderDetail({ id }: { id: string }) {
             <StatusBadge status={order.status} />
           </header>
 
+          {warning && (
+            <div className="crosscheck" role="alert">
+              <p className="crosscheck__title">
+                <span aria-hidden="true">⚠ </span>
+                {warning.title}
+              </p>
+              <p>{warning.body}</p>
+            </div>
+          )}
+
           <dl className="facts">
             <div>
               <dt>Customer</dt>
-              <dd>{order.customerName}</dd>
+              <dd>{order.customerName ?? <span className="muted-text">{NO_NAME}</span>}</dd>
             </div>
             <div>
               <dt>Placed</dt>
               <dd>
-                <time dateTime={order.createdAt}>{formatDateTime(order.createdAt)}</time>
+                {order.createdAt ? (
+                  <time dateTime={order.createdAt}>{formatDateTime(order.createdAt)}</time>
+                ) : (
+                  formatDateTime(null)
+                )}
               </dd>
             </div>
             <div>

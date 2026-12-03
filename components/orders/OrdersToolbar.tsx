@@ -1,6 +1,5 @@
 'use client'
-import { STATUS_LABELS } from '@/lib/orders'
-import { ORDER_STATUSES, type ListParams, type OrderStatus, type SortDir, type SortField } from '@/lib/types'
+import type { ListParams, SortDir, SortField } from '@/lib/types'
 
 const SORT_OPTIONS: { value: string; label: string }[] = [
   { value: 'createdAt:desc', label: 'Newest first' },
@@ -22,21 +21,6 @@ export function OrdersToolbar({ params, onChange }: Props) {
 
   return (
     <div className="toolbar">
-      <div className="field">
-        <label htmlFor="status-filter">Status</label>
-        <select
-          id="status-filter"
-          value={params.status}
-          onChange={(e) => onChange({ status: e.target.value as OrderStatus | '' })}
-        >
-          <option value="">All orders</option>
-          {ORDER_STATUSES.map((s) => (
-            <option key={s} value={s}>
-              {STATUS_LABELS[s]}
-            </option>
-          ))}
-        </select>
-      </div>
       <div className="field">
         <label htmlFor="sort-by">Sort by</label>
         <select

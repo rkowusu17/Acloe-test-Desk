@@ -5,8 +5,9 @@ const SHOP_TIME_ZONE = 'Europe/London'
 
 const money = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' })
 
-export function formatMoney(pounds: number): string {
-  return money.format(pounds)
+/** null means the order system sent a total we could not read: say so, never show £NaN or £0. */
+export function formatMoney(pounds: number | null): string {
+  return pounds === null || !Number.isFinite(pounds) ? 'Check total' : money.format(pounds)
 }
 
 const dateTime = new Intl.DateTimeFormat('en-GB', {
@@ -24,15 +25,17 @@ const timeOnly = new Intl.DateTimeFormat('en-GB', {
   minute: '2-digit',
 })
 
-export function formatDateTime(iso: string): string {
-  const d = new Date(iso)
-  return Number.isNaN(d.getTime()) ? '—' : dateTime.format(d)
+export function formatDateTime(iso: string | null): string {
+  const d = new Date(iso ?? NaN)
+  return Number.isNaN(d.getTime()) ? 'Date unknown' : dateTime.format(d)
 }
 
-export function formatTime(iso: string): string {
-  const d = new Date(iso)
+export function formatTime(iso: string | null): string {
+  const d = new Date(iso ?? NaN)
   return Number.isNaN(d.getTime()) ? '—' : timeOnly.format(d)
 }
+
+export const NO_NAME = 'No name given'
 
 export const CHANNEL_LABELS: Record<string, string> = {
   web: 'Website',

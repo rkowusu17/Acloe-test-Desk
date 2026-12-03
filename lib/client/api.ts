@@ -1,6 +1,6 @@
 // Browser-side calls. They only ever talk to our own /api routes, never to the Orders API directly.
 import { toSearchString } from '@/lib/listParams'
-import type { ListParams, OrderDetail, OrderResponse, OrdersPage } from '@/lib/types'
+import type { ListParams, Order, OrderDetail, OrderResponse, OrdersPage } from '@/lib/types'
 
 export class ApiError extends Error {
   constructor(
@@ -35,6 +35,11 @@ export function fetchOrders(params: ListParams, signal?: AbortSignal) {
 
 export function fetchOrder(id: string, signal?: AbortSignal) {
   return request<OrderResponse>(`/api/orders/${encodeURIComponent(id)}`, { signal })
+}
+
+/** What a scan does: the order with exactly this number, or an ApiError 404. */
+export function lookupOrder(number: number) {
+  return request<{ order: Order }>(`/api/orders/lookup?number=${number}`)
 }
 
 export function fulfilOrder(id: string, version: number) {

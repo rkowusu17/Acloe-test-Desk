@@ -2,7 +2,7 @@
 // A real <table> on wide screens; on phones the same rows are restyled as cards (see globals.css),
 // so there is only one set of markup to keep accessible.
 import Link from 'next/link'
-import { formatDateTime, formatMoney } from '@/lib/format'
+import { formatDateTime, formatMoney, NO_NAME } from '@/lib/format'
 import { StatusBadge } from '@/components/ui/StatusBadge'
 import type { ListParams, Order, SortDir, SortField } from '@/lib/types'
 
@@ -78,16 +78,17 @@ export function OrdersTable({ orders, params, onSort, caption }: Props) {
               </Link>
             </td>
             <td data-label="Customer" className="orders__customer">
-              {o.customerName}
+              {o.customerName ?? <span className="muted-text">{NO_NAME}</span>}
             </td>
-            <td data-label="Total" className="num">
+            <td data-label="Total" className={`num ${o.total === null ? 'is-unreadable' : ''}`}>
+              {o.total === null && <span aria-hidden="true">⚠ </span>}
               {formatMoney(o.total)}
             </td>
             <td data-label="Status">
               <StatusBadge status={o.status} />
             </td>
             <td data-label="Date" className="orders__date">
-              <time dateTime={o.createdAt}>{formatDateTime(o.createdAt)}</time>
+              {o.createdAt ? <time dateTime={o.createdAt}>{formatDateTime(o.createdAt)}</time> : formatDateTime(null)}
             </td>
           </tr>
         ))}

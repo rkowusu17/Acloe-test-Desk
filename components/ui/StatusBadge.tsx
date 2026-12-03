@@ -4,10 +4,13 @@ import type { OrderStatus } from '@/lib/types'
 // Each status has its own symbol and words as well as a colour, so it reads correctly for
 // colour-blind packers (Joe) and from across the room.
 const SYMBOLS: Record<OrderStatus, string> = {
-  new: '○',
   paid: '£',
+  new: '○',
+  on_hold: '❚❚',
+  part_refunded: '↺',
   fulfilled: '✓',
   cancelled: '✕',
+  unknown: '?',
 }
 
 export function StatusBadge({ status }: { status: OrderStatus }) {
