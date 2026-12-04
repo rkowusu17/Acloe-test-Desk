@@ -43,7 +43,7 @@ The tests use `docs/orders.json` (the calm server's orders, with fixed times) pl
 - **The money rules** (`orders-rules`): only a paid order can be fulfilled; on-hold, part-refunded and unrecognised orders ask for a cross-check; a scan opens the exact number; line totals are not multiplied by quantity again; an unreadable total shows "Check total", never £NaN.
 - **Cleaning live data** (`normalise`): `"Paid "` becomes paid, `"1,233.00"` becomes 1233, Unix seconds become the right date, missing names stay missing, and phone numbers are dropped.
 - **Search, filter, sort, paging** (`orderQuery`): totals sort as numbers with unreadable ones last; accent-insensitive name search; the exact number comes first; status counts for the filter.
-- **The server routes** (`api-routes`): the key stays on the server; every page is read and cleaned; a 429 is waited out, and six packers share one load; the last good copy is served, marked stale, when a refresh fails; a fulfil without a version is refused; a timed-out fulfil is checked before the packer is told anything.
+- **The server routes** (`api-routes`): keys stay on the server; every page is read and cleaned; a 429 is waited out, and six packers share one load; the last good copy is served, marked stale, when a refresh fails; a fulfil without a version is refused; a timed-out fulfil is checked before the packer is told anything.
 - **The fulfil control** (`FulfilPanel`): there is no button for unpaid orders; a fulfil sends the version on screen; a conflict tells the packer not to pack twice.
 
 ## Using the desk

@@ -64,7 +64,7 @@ The "Show" filter is a dropdown with a count on every option: All orders (148) Â
 | **Cancel or undo a fulfil** | The API can cancel but not un-fulfil. A wrong cancel loses a sale, so it's owner-only once roles exist. |
 | **Light theme, "Shopify-clean" polish** | Dark is the default for the dim packing room. Polish comes after correctness. |
 | **Offline mode / queued fulfils** | Queuing a fulfil to send later risks double packing and "fulfilled" records that never reached the server. It's better to say clearly that it was not saved. |
-| **Relying on `Idempotency-Key`** | The API advertises it but ignores it. I tested: the same key twice gave a 200 and then a 409. The version check is what actually protects us. |
+| **Relying on `Idempotency-Key`** | The API says it but ignores it. I tested: the same key twice gave a 200 and then a 409. The version check is what actually protects us. |
 | **Packing slips and packer notes** | They're in Kwesi's PR (see REVIEW.md), and notes need a server-side store everyone can see. |
 
 ## What I would ask Kerbwise
