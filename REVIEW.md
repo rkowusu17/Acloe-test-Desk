@@ -46,7 +46,7 @@ const total = order.lines.reduce((sum, l) => sum + l.lineTotal * l.qty, 0)
 
 **Why.** Money shown to a customer should come from one place, the server, not be recalculated on the screen. The API already sends `order.total`. Working it out again in the browser gives a second answer that can disagree with the first, and here it did.
 
-**Fix.** Show `order.total` and each `l.lineTotal` as they come. If you want a safety check, add up the `lineTotal`s and show a warning if they don't match `order.total`, rather than printing your own number. Format money with `Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' })`, not `£` + `toFixed`.
+**Fix.** Show `order.total` and each `l.lineTotal` as they come. If you want a safety check, add up the `lineTotal`s and show a warning if they don't match `order.total` . Format money with `Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' })`, not `£` + `toFixed`.
 
 ## 3. The slip prints the customer's phone number, and renders the customer's note as HTML (blocks)
 
